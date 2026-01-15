@@ -1,6 +1,20 @@
 const menuBtn = document.getElementById("menu-btn");
 const navLinks = document.getElementById("nav-links");
 const menuBtnIcon = menuBtn.querySelector("i");
+const header = document.querySelector(".header");
+
+const header = document.querySelector(".header");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 100) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+});
+
+
+
 
 menuBtn.addEventListener("click", (e) => {
   navLinks.classList.toggle("open");
@@ -19,6 +33,7 @@ const scrollRevealOption = {
   origin: "bottom",
   duration: 1000,
 };
+
 
 ScrollReveal().reveal(".about__container .section__header", {
   ...scrollRevealOption,
@@ -76,3 +91,4 @@ Array.from(instagram.children).forEach((item) => {
   duplicateNode.setAttribute("aria-hidden", true);
   instagram.appendChild(duplicateNode);
 });
+
